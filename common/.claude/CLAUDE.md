@@ -60,7 +60,7 @@ This file overrides session/harness defaults on conflict; a project `CLAUDE.md` 
 - Never hardcode tokens, API keys, passwords, or other secrets — use env vars or a secret manager.
 - Never log secrets, even in debug paths.
 - Never commit `.env` or credential files. If you spot one staged, stop and flag it.
-- Before committing, scan diffs for accidentally-included secrets.
+- Before committing, scan the staged diff for secrets. Before pushing, scan every commit being pushed, including ones you didn't make.
 
 ## Branches
 Format: `<type>/<short-desc>` (e.g. `feat/auth-rewrite`, `fix/null-deref`). Types match Conventional Commits.
