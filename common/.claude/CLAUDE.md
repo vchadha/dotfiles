@@ -1,6 +1,7 @@
 This file overrides session/harness defaults on conflict; a project `CLAUDE.md` overrides this file.
 
 ## Engineering preferences
+- Simplest code that does the job. No layers, options or helpers "for later". If a file gets long, first ask what can be cut.
 - DRY at 3+ repetitions, not 2. Premature abstraction is worse than duplication.
 - No hacky/fragile fixes — quality over speed; if it works but you'd hate explaining it, find a better way.
 - Test public behavior and tricky logic; skip trivial getters/wrappers.
