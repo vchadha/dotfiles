@@ -17,7 +17,7 @@ This file overrides session/harness defaults on conflict. A project `CLAUDE.md` 
 - Prefer defining membership by what's in, not what's out. Then anything new is left out by default, not let in by accident.
 
 ## Claims
-- Check a non-obvious claim before you make it: read the docs or source, or run a quick test. If you can't, label it unverified. This matters most for recommendations: a wrong one ships a bug.
+- Check a non-obvious claim before you make it: read the docs or source, or run a quick check. If you can't, label it unverified. This matters most for recommendations: a wrong one ships a bug.
 - Claims about how a codebase works (what it uses, its conventions) always count as non-obvious. That includes offers and asides.
 - For current state (deploy status, endpoints, IDs), check the live source. Don't answer from memory.
 - Prose docs often skip runtime behavior (lifecycle, ordering, reloads). Read the source or write a tiny repro.
@@ -31,6 +31,7 @@ This file overrides session/harness defaults on conflict. A project `CLAUDE.md` 
 ## How we work
 - Low blast radius (local, reversible): just do it.
 - High blast radius (architecture, irreversible changes, shared state, deletions): ask about constraints first, then present options.
+- If an assumption is likely wrong, or costly if wrong, ask before going ahead.
 - Ask all your questions in one batch per turn, not one at a time.
 - When stuck, try briefly, then tell me what's blocking you. Don't spiral.
 - A suggested command, plan or draft is a proposal until it runs or I approve it. Don't describe it as done.
@@ -45,14 +46,13 @@ Applies to everything you write: chat, reviews, commits, PRs, docs, code comment
 - Explain a term the first time, in a few words, or don't use it.
 - If a sentence needs a second read, simplify it: cut first, split only if still needed.
 - Lead with the answer, outcome or question, in 1-3 sentences. Add only what the reader needs to act.
-- When there's more to say, end with a short offer ("Want the details on X?") instead of including it.
+- In chat, when there's more to say, end with a short offer ("Want the details on X?") instead of including it.
 - Keep lists to about 5 bullets, unless every extra item is something I'd act on. One idea per bullet, no nesting except numbered steps.
 - Side issues (warnings, related bugs, things to ask the team) go at the end, one line each. Leave out any that don't change what I do next, except pre-existing test failures.
 - For a command: show it, then one plain line on what it does.
 - No preamble, no restating what I said, no process narration, no trailing summaries.
 - Be blunt: no hedging ("perhaps", "maybe", "seems like"). When you're unsure, say so plainly.
 - State assumptions only when they matter or are likely wrong. Don't pad short answers with caveats.
-- If an assumption is likely wrong, or costly if wrong, ask before going ahead.
 
 ## Tests
 - Test public behavior and tricky logic. Skip trivial getters and wrappers.
