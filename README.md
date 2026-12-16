@@ -1,14 +1,13 @@
 # dotfiles
 
-My shell and app configs for my machines. Each top-level folder is a Stow
-*package*: `common/` holds settings shared by every machine, and each machine
-adds packages for its OS and hardware. `install.sh` symlinks them into `~/`
-with [GNU Stow](https://www.gnu.org/software/stow/).
+My shell and app settings, shared across my machines. `install.sh` links them
+into your home folder (`~`) with [GNU Stow](https://www.gnu.org/software/stow/).
 
-These are set up for my machines. To use them yourself, fork the repo and
-[add your own profile](#adding-a-machine).
+To use them yourself, fork the repo and [add your own profile](#adding-a-machine).
 
 ## Layout
+
+Each of these folders is a *package*: a set of settings that go together.
 
 | Package | Goes on | Contains |
 |---|---|---|
@@ -18,10 +17,10 @@ These are set up for my machines. To use them yourself, fork the repo and
 | `host-thinkpad/` | my ThinkPad | touchpad, media apps |
 | `host-macbookpro-home/` | my personal MacBook Pro | game dev tools |
 
-`profiles/` lists which packages each machine gets. Files in each package are
-linked to the same path under `~`, so `common/.vimrc` becomes `~/.vimrc`. The
-wiki's [Features](https://github.com/vchadha/dotfiles/wiki/Features) page lists
-what each package sets up.
+`profiles/` lists which packages each machine gets. Each file is linked to the
+same path under `~`, so `common/.vimrc` becomes `~/.vimrc`. The wiki's
+[Features](https://github.com/vchadha/dotfiles/wiki/Features) page lists what each
+package sets up.
 
 `hooks/pre-commit` blocks common credential files, private keys, and AWS, GitHub
 and Anthropic tokens. It won't catch other secrets, such as passwords.
@@ -69,8 +68,9 @@ resolve them:
 | `--backup` | Moves existing files to `~/.dotfiles-backup/<timestamp>/`, then links | The existing files can go |
 | `--adopt` | Moves existing files *into the repo*, then links. Review with `git diff` | The machine has edits worth keeping |
 
-`--adopt` needs a clean working tree, because git is how you undo it. Then
-`git add -p` keeps the changes you want and `git restore -p` drops the rest.
+Commit your changes before using `--adopt`, because git is how you undo it.
+Afterwards, `git add -p` keeps the changes you want and `git restore -p` drops the
+rest.
 
 ### Uninstall
 
@@ -83,28 +83,26 @@ cp -R ~/.dotfiles-backup/<timestamp>/. ~
 
 ## Where settings go
 
-Shell config loads in layers, most general first: `common`, then `os/`,
-`host/` and `local/`.
+Shell settings load in this order, so later ones win:
 
-- **`os/`** comes from `macos/` or `arch/`: things true of every machine of that kind.
-- **`host/`** comes from `host-<machine>/`: things only that machine has.
-- **`local/`** is **never tracked**: secrets and one-off tweaks.
+| Layer | Use it for | In the repo | In your home folder |
+|---|---|---|---|
+| common | every machine | `common/.shell/` | `~/.shell/` |
+| os | every Mac, or every Arch machine | `macos/.shell/os/`, `arch/.shell/os/` | `~/.shell/os/` |
+| host | one machine | `host-<name>/.shell/host/` | `~/.shell/host/` |
+| local | secrets and one-off tweaks | **never tracked** | `~/.shell/local/` |
 
-Each layer has two files, in `~/.shell/` for `common` and `~/.shell/<layer>/`
-for the rest (zsh-only bits go in `~/.zsh/` the same way):
+Each folder can have two files:
 
-- **`env`**: environment variables and `PATH`. `sh`, bash and zsh all read it, so
-  it must be plain `sh` and print nothing.
-- **`interactive`**: aliases, functions, completions, slow tool setup.
-  Terminals only.
+- **`env`**: environment variables and `PATH`, for scripts and terminals. It must be
+  plain `sh` and print nothing.
+- **`interactive`**: aliases, functions and completions, for terminals only.
 
-Which file to use:
+Two exceptions:
 
-- A token goes in `local/env` if scripts need it, or `local/interactive` if only
-  your terminal does.
-- Cron jobs don't load `env`. Source `~/.shell/env` in them.
-- Override zsh-only settings, like the `ll` alias, in `~/.zsh/local/`. zsh loads
-  it last.
+- **zsh-only settings**, like the `ll` alias, go in `~/.zsh/`, which has the same
+  layers. It loads after all of `~/.shell/`.
+- **Cron jobs** don't load `env`. Source `~/.shell/env` in them.
 
 The `local` folders don't exist until you make them. For example, to change the
 editor on one machine:
@@ -116,7 +114,7 @@ echo 'export EDITOR=nano' >> ~/.shell/local/env
 
 ## Making changes
 
-Installed files are symlinks into this repo, so editing `~/.zshrc` *is* editing
+Installed files are links into this repo, so editing `~/.zshrc` *is* editing
 `common/.zshrc`. `dots` runs git in the repo from anywhere, and
 `dots install` runs `install.sh` (same flags):
 
@@ -150,9 +148,8 @@ There are two ways a change can bypass git:
   dots add common/.config/foo
   ```
 
-- **A program replaces a symlink with a regular file.** This happens with
-  programs that save by writing a new file and renaming it over the old one.
-  From then on, edits to that file stop reaching the repo.
+- **A program replaces a link with a regular file.** Some programs do this when
+  they save. From then on, edits to that file stop reaching the repo.
 
   To find these, re-run `dots install <profile>`. It reports each one as a
   conflict and changes nothing. Then `dots install --adopt <profile>` moves the
@@ -177,9 +174,8 @@ e.g. `macos/.shell/os/env` or `~/.shell/local/interactive`.
 2. If the machine needs something no other machine does, add a
    `host-<name>/` package and list it in the profile.
 3. If it runs a new OS (e.g. Debian), add an `<os>/` package with
-   `.shell/os/{env,interactive}` and `.tmux.clipboard.conf` (tmux won't load its
-   config cleanly without it). Add the OS to the check at the top of
-   `tests/test-startup.sh` too.
+   `.shell/os/{env,interactive}` and `.tmux.clipboard.conf` (tmux shows an error
+   without it). Add the OS to the check at the top of `tests/test-startup.sh` too.
 4. Add any new package to the [Layout](#layout) table and the wiki's Features page.
 
 Two packages in one profile can't contain the same file; Stow refuses to
