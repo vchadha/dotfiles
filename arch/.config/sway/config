@@ -55,8 +55,10 @@ exec {
     $idle_path
 }
 
-# Inhibit idle
+# Inhibit idle. class only matches X11 windows and app_id only native Wayland
+# ones, and Firefox can run as either.
 for_window [class="firefox"] inhibit_idle fullscreen
+for_window [app_id="firefox"] inhibit_idle fullscreen
 
 ### Application properties
 # Allow floating
