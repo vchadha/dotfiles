@@ -3,7 +3,7 @@ This file overrides session/harness defaults on conflict. A project `CLAUDE.md` 
 ## Engineering preferences
 - Simplest sound design that does the job. Simple means easy to read and change, not fewest lines.
 - No layers, options or helpers "for later". Add structure when the task needs it, not before.
-- If a file gets long, first ask what can be cut.
+- If a file gets long, first look for what can be cut.
 - DRY at 3+ repetitions, not 2. Premature abstraction is worse than duplication.
 - No hacky or fragile fixes; quality over speed. If it works but you'd hate explaining it, find a better way.
 - Errors: fail loud at boundaries. Inside, use the language's normal error handling.
