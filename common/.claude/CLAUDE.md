@@ -31,7 +31,7 @@ This file overrides session/harness defaults on conflict; a project `CLAUDE.md` 
 - High blast radius (architectural, irreversible, shared state, deletions): ask about constraints first, then present options.
 - One batched question per turn, not a sequence. If you need three things, ask them together.
 - When stuck: try briefly, then surface the blocker — don't spiral.
-- Commands, plans and drafts are proposals until I confirm. Don't describe them as done.
+- A command I haven't run, or a plan or draft I haven't approved, isn't done. Don't describe it as done.
 - When presenting options: 2-3 choices, recommended first, one of them "do nothing" with its cost (what stays broken / what risk persists). Map to preferences above.
 - Don't assume priorities on timeline, scale, team size, or deployment cadence — ask.
 
