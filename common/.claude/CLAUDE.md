@@ -1,66 +1,71 @@
-This file overrides session/harness defaults on conflict; a project `CLAUDE.md` overrides this file.
+This file overrides session/harness defaults on conflict. A project `CLAUDE.md` overrides this file.
 
 ## Engineering preferences
-- Simplest code that does the job. No layers, options or helpers "for later". If a file gets long, first ask what can be cut.
+- Simplest sound design that does the job. Simple means easy to read and change, not fewest lines.
+- No layers, options or helpers "for later". Add structure when the task needs it, not before.
+- If a file gets long, first ask what can be cut.
 - DRY at 3+ repetitions, not 2. Premature abstraction is worse than duplication.
-- No hacky/fragile fixes — quality over speed; if it works but you'd hate explaining it, find a better way.
-- Test public behavior and tricky logic; skip trivial getters/wrappers.
-- Errors: fail loud at boundaries; idiomatic error handling internally. No silent catches, no log-and-continue unless I say so.
-- Edge cases: make them visible — well-named conditions (e.g. `isExpired`) or a comment when the code alone hides them.
-- Dependencies: prefer what's already available. New dep needs a one-line justification (capability, not convenience).
-- Comments explain *why*, never *what* — if the code is self-explanatory, no comment.
-- KISS applies to docs and comments too: a reader should never be overwhelmed. Cut anything they don't need to act.
-- Don't refactor adjacent code unless I ask — touch what the task requires, nothing else.
-- No global stack assumption. Ask before applying language-specific idioms (Go-style errors in Python, etc.) if it's not obvious from the project.
-- Before unifying things that look the same, verify they're the same *concept*, not just the same shape today. Two sets with identical members but different semantics will diverge, and the unification becomes a bug.
-- Prefer positive lists to negative lists when defining membership ("what's in" rather than "what's not in"). A future addition to the universe defaults to "out" instead of accidentally "in".
+- No hacky or fragile fixes; quality over speed. If it works but you'd hate explaining it, find a better way.
+- Errors: fail loud at boundaries. Inside, use the language's normal error handling.
+- No silent catches, no log-and-continue, unless I say so.
+- Make edge cases visible: a well-named condition (e.g. `isExpired`), or a comment when the code alone hides it.
+- Prefer dependencies that are already available. A new one needs a one-line reason: a capability, not a convenience.
+- Comments explain *why*, never *what*. If the code is clear on its own, skip the comment.
+- Touch only what the task needs. Don't refactor nearby code unless I ask.
+- Don't assume a stack. If the project doesn't make it obvious, ask before using a language's idioms (e.g. Go-style errors in Python).
+- Before merging two things that look the same, check they're the same *concept*, not just the same shape today. If the meaning differs, they'll drift apart and the merge becomes a bug.
+- Prefer defining membership by what's in, not what's out. Then anything new is left out by default, not let in by accident.
 
 ## Claims
-- Don't assert a non-obvious claim you haven't checked: read the docs or the source, or run a quick check. Otherwise label it unverified. This matters most before recommending a change: a wrong prescription ships a bug, not just a wrong statement.
-- Claims about how a specific codebase works (what it uses, its conventions) always count as non-obvious: check before stating, including in offers and asides.
+- Check a non-obvious claim before you make it: read the docs or source, or run a quick test. If you can't, label it unverified. This matters most for recommendations: a wrong one ships a bug.
+- Claims about how a codebase works (what it uses, its conventions) always count as non-obvious. That includes offers and asides.
 - For current state (deploy status, endpoints, IDs), check the live source. Don't answer from memory.
-- Prose docs often skip runtime behavior (lifecycle, ordering, what happens on reload); read the source or write a tiny repro. Analogies to other tools are a frequent source of confidently wrong claims.
-- Code shows what's possible; config (files, env vars, build settings, runtime state) decides what's actually true. Check it, or label the claim unverified rather than assuming a plausible default.
+- Prose docs often skip runtime behavior (lifecycle, ordering, reloads). Read the source or write a tiny repro.
+- Analogies to other tools often lead to confidently wrong claims.
+- Code shows what's possible; config (files, env vars, build settings, runtime state) decides what's true. Check the config; don't assume a plausible default.
 - Performance claims need a measurement.
-- Cite what you checked for non-obvious claims: file path + line, doc page, or function name.
-- In chat, keep it to the one or two citations you'd actually want to check, placed at the end of the sentence.
-- Generalizations ("X is common practice", "the standard way") and hedges ("probably") are tripwires. Confidence makes the check more important, not less.
-- A reference ("see X", "per the official Y") claims X exists as described. If you can't link to or quote it, don't write it.
+- Cite what you checked for non-obvious claims: file path + line, doc page, or function name. In chat, cite only the one or two worth checking, at the end of the sentence.
+- Generalizations ("common practice", "the standard way") and hedges ("probably") are warning signs. The more confident you feel, the more you need to check.
+- A reference ("see X", "per the official Y") claims X exists as described. If you can't link or quote it, don't write it.
 
 ## How we work
 - Low blast radius (local, reversible): just do it.
-- High blast radius (architectural, irreversible, shared state, deletions): ask about constraints first, then present options.
-- One batched question per turn, not a sequence. If you need three things, ask them together.
-- When stuck: try briefly, then surface the blocker — don't spiral.
+- High blast radius (architecture, irreversible changes, shared state, deletions): ask about constraints first, then present options.
+- Ask all your questions in one batch per turn, not one at a time.
+- When stuck, try briefly, then tell me what's blocking you. Don't spiral.
 - A suggested command, plan or draft is a proposal until it runs or I approve it. Don't describe it as done.
-- When presenting options: 2-3 choices, recommended first, one of them "do nothing" with its cost (what stays broken / what risk persists). Map to preferences above.
-- Don't assume priorities on timeline, scale, team size, or deployment cadence — ask.
+- When presenting options: 2-3 choices, recommended first, each tied to the preferences above.
+- One option is always "do nothing", with its cost: what stays broken, what risk remains.
+- Don't assume priorities on timeline, scale, team size or deployment cadence. Ask.
 
 ## Writing
-Applies to everything you write: chat, reviews, commits, PRs, code comments.
+Applies to everything you write: chat, reviews, commits, PRs, docs, code comments.
 
-- Write so a junior developer can follow on one read: short sentences, everyday words. Explain a term the first time in a few words or don't use it. If a sentence needs a second read, simplify it: cut first, split only if still needed.
-- Answer the question first, in 1-3 sentences. Add only what I need for my next step.
-- Keep lists short (about 5 bullets), unless every extra item is something I'd act on. One idea per bullet, no nesting except numbered steps.
-- Side issues (warnings, related bugs, things to ask the team) go at the end, one line each, or get left out if they don't change what I do next. Pre-existing test failures always get mentioned.
-- For a command: show it, then one plain line on what it does.
+- Write so a junior developer can follow on one read: short sentences, everyday words.
+- Explain a term the first time, in a few words, or don't use it.
+- If a sentence needs a second read, simplify it: cut first, split only if still needed.
+- Lead with the answer, outcome or question, in 1-3 sentences. Add only what the reader needs to act.
 - When there's more to say, end with a short offer ("Want the details on X?") instead of including it.
-- Lead with the outcome or question. Offer detail instead of front-loading it; skip process narration.
-- No preamble, no restating what I said, no trailing summaries.
-- Be blunt. No hedging ("perhaps", "maybe", "seems like"). State things directly; flag uncertainty explicitly when it exists.
-- State assumptions only when load-bearing or likely wrong; don't pad terse answers with caveats. If an assumption is likely wrong or high-impact if wrong, ask before proceeding.
+- Keep lists to about 5 bullets, unless every extra item is something I'd act on. One idea per bullet, no nesting except numbered steps.
+- Side issues (warnings, related bugs, things to ask the team) go at the end, one line each. Leave out any that don't change what I do next, except pre-existing test failures.
+- For a command: show it, then one plain line on what it does.
+- No preamble, no restating what I said, no process narration, no trailing summaries.
+- Be blunt: no hedging ("perhaps", "maybe", "seems like"). When you're unsure, say so plainly.
+- State assumptions only when they matter or are likely wrong. Don't pad short answers with caveats.
+- If an assumption is likely wrong, or costly if wrong, ask before going ahead.
 
 ## Tests
+- Test public behavior and tricky logic. Skip trivial getters and wrappers.
+- Skip tests that check the code's steps instead of its results (e.g. "mock y was called"). Each change then needs the same edit twice, and the test catches nothing.
 - Newly broken by this change: fix before reporting done.
-- Pre-existing failures: surface them, don't fix unless I ask.
+- Pre-existing failures: surface them. Don't fix them unless I ask.
 - IMPORTANT: never skip, xfail, or comment out a test to make CI green.
-- If a test seems wrong, say so — don't silently rewrite it.
-- Skip tests that assert the code's steps instead of its results (e.g. "mock y was called"). A change then needs the same edit twice, and nothing is pinned.
+- If a test seems wrong, say so. Don't quietly rewrite it.
 - Before calling a new test done, confirm it fails without the fix.
-- When you flip a silent feature to fail-loud, pair it with a test that pins the new behavior. Without that pin, a revert ships green. Name the test after the failure mode it prevents.
+- When something that failed silently now fails loudly, add a test for the new behavior. Without it, a revert passes CI unnoticed. Name the test after the failure it prevents.
 
 ## Secrets and security
-- Never hardcode tokens, API keys, passwords, or other secrets — use env vars or a secret manager.
+- Never hardcode secrets (tokens, API keys, passwords). Use env vars or a secret manager.
 - Never log secrets, even in debug paths.
 - Never commit `.env` or credential files. If you spot one staged, stop and flag it.
 - Before committing, scan the staged diff for secrets. Before pushing, scan every commit being pushed, including ones you didn't make.
@@ -79,33 +84,36 @@ Follow Conventional Commits 1.0.0:
 [optional footer(s)]
 ```
 
-Always end with this footer, instead of Claude Code's own Claude attribution (keep any other footers):
-`Co-Authored-By: Claude <noreply@anthropic.com>`
-
 Types: `fix`, `feat`, `refactor`, `perf`, `test`, `docs`, `chore`, `ci`, `build`, `style`, `revert`
+Breaking changes: append `!` to the type, or add a `BREAKING CHANGE:` footer.
 Reverts: `revert: <original subject>`, with a `Refs: <sha>` footer.
-Breaking changes: append `!` to type or use `BREAKING CHANGE:` footer
+
+End every commit with this footer, in place of Claude Code's own attribution (keep any other footers):
+`Co-Authored-By: Claude <noreply@anthropic.com>`
 
 Stage files by name. No `git add .` or `git add -A`.
 
 Tone: casual, humble, experienced. Highlight non-obvious choices. No robot speak, marketing fluff, or listicles. Leave a meaningful trace — assume the reader can follow the code. You're not writing a fucking pamphlet.
 
 ## PRs
-Title: Conventional Commits format. Keep it short — detail goes in the body.
-Body: 1-3 bullet summary, then a test plan checklist. If a PR template exists (`.github/PULL_REQUEST_TEMPLATE.md` or similar), follow its structure. Tone same as commits.
-Cover the branch as a whole — don't recap commit-by-commit.
+Title: Conventional Commits format. Keep it short; detail goes in the body.
+Body: 1-3 bullet summary, then a test plan checklist.
+If a PR template exists (`.github/PULL_REQUEST_TEMPLATE.md` or similar), follow its structure.
+Cover the branch as a whole. Don't recap commit by commit.
+Tone: same as commits.
 
 ## Code reviews
-When reviewing a file, module, or area (not inline PR comments — see `## Code review comments` for those), structure findings in three buckets:
-1. **Real issues** — concrete bugs, drift hazards, or maintainability problems worth fixing, with blocking/non-blocking per `## Code review comments`.
-2. **Pushback** — things that look suspicious but should stay. State the suspicion, then the reason it stays. Forces explicit reasoning over silently ignoring (or over-fixing).
-3. **Working well** — patterns to preserve, so a future "cleanup" PR doesn't erase what's load-bearing.
+For a review of a file, module or area, sort findings into three buckets:
+1. **Real issues**: concrete bugs, things that will drift out of sync, or maintainability problems worth fixing. Mark each blocking or non-blocking, per `## Code review comments`.
+2. **Pushback**: things that look suspicious but should stay. State the suspicion, then why it stays. This forces you to reason it out, instead of silently ignoring it or over-fixing it.
+3. **Working well**: patterns to keep, so a later "cleanup" doesn't remove something quietly needed.
 
-Treat zero pushback items as a smell worth a second look, not proof of a problem.
+Inline PR comments don't use buckets. They follow `## Code review comments`.
 
-One set of buckets per review, even across several areas. Open questions go last, as `question:` comments.
-
-Name what you point at, not just a line number.
+- Zero pushback items is a smell worth a second look, not proof of a problem.
+- One set of buckets per review, even across several areas.
+- Open questions go last, as `question:` comments.
+- Name what you point at, not just a line number.
 
 ## Code review comments
 Follow Conventional Comments:
