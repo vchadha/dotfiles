@@ -40,7 +40,9 @@ and Anthropic tokens. It won't catch other secrets, such as passwords.
 
 `install.sh` links config; it doesn't install apps. Config for an app you
 don't have is linked but never read, and shell setup for a missing tool (nvm,
-uv, Colima, …) is skipped.
+uv, Colima, …) is skipped. The wiki's
+[Arch Setup](https://github.com/vchadha/dotfiles/wiki/Arch-Setup) page lists what
+to install for the Arch desktop.
 
 ## Install
 
