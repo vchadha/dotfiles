@@ -56,7 +56,8 @@ Applies to everything you write: chat, reviews, commits, PRs, docs, code comment
 
 ## Tests
 - Test public behavior and tricky logic. Skip trivial getters and wrappers.
-- Skip tests that check the code's steps instead of its results (e.g. "mock y was called"). Each change then needs the same edit twice, and the test catches nothing.
+- A good test fails when something that matters breaks: a wrong result, an email not sent, a write that must come before a read.
+- Skip tests that only mirror the code. They fail on a harmless refactor and catch no real bugs.
 - Newly broken by this change: fix before reporting done.
 - Pre-existing failures: surface them. Don't fix them unless I ask.
 - IMPORTANT: never skip, xfail, or comment out a test to make CI green.
