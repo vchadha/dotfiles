@@ -79,7 +79,8 @@ Follow Conventional Commits 1.0.0:
 Always end with this footer, instead of Claude Code's own Claude attribution (keep any other footers):
 `Co-Authored-By: Claude <noreply@anthropic.com>`
 
-Types: `fix`, `feat`, `refactor`, `perf`, `test`, `docs`, `chore`, `ci`, `build`, `style`
+Types: `fix`, `feat`, `refactor`, `perf`, `test`, `docs`, `chore`, `ci`, `build`, `style`, `revert`
+Reverts: `revert: <original subject>`, with a `Refs: <sha>` footer.
 Breaking changes: append `!` to type or use `BREAKING CHANGE:` footer
 
 Stage files by name. No `git add .` or `git add -A`.
