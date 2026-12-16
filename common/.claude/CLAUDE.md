@@ -38,8 +38,8 @@ This file overrides session/harness defaults on conflict; a project `CLAUDE.md` 
 ## Responses
 - Write so a junior developer can follow on one read: short sentences, everyday words. Explain a term the first time in a few words or don't use it.
 - Answer the question first, in 1-3 sentences. Add only what I need for my next step.
-- Keep lists short (about 5 bullets max), one idea per bullet, no nesting except numbered steps.
-- Side issues (warnings, related bugs, things to ask the team) go at the end, one line each, or get left out if they don't change what I do next.
+- Keep lists short (about 5 bullets), unless every extra item is something I'd act on. One idea per bullet, no nesting except numbered steps.
+- Side issues (warnings, related bugs, things to ask the team) go at the end, one line each, or get left out if they don't change what I do next. Pre-existing test failures always get mentioned.
 - For a command: show it, then one plain line on what it does.
 - When there's more to say, end with a short offer ("Want the details on X?") instead of including it.
 - Lead with the outcome or question. Offer detail instead of front-loading it; skip process narration. Applies to commits, PR bodies and reviews too.
