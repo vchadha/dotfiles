@@ -5,7 +5,7 @@ This file overrides session/harness defaults on conflict; a project `CLAUDE.md` 
 - No hacky/fragile fixes — quality over speed; if it works but you'd hate explaining it, find a better way.
 - Test public behavior and tricky logic; skip trivial getters/wrappers.
 - Errors: fail loud at boundaries; idiomatic error handling internally. No silent catches, no log-and-continue unless I say so.
-- Edge cases: make them visible — clear conditional branch names or a comment when the code alone hides them.
+- Edge cases: make them visible — well-named conditions (e.g. `isExpired`) or a comment when the code alone hides them.
 - Dependencies: prefer what's already available. New dep needs a one-line justification (capability, not convenience).
 - Comments explain *why*, never *what* — if the code is self-explanatory, no comment.
 - KISS applies to docs and comments too: a reader should never be overwhelmed. Cut anything they don't need to act.
@@ -31,7 +31,7 @@ This file overrides session/harness defaults on conflict; a project `CLAUDE.md` 
 - High blast radius (architectural, irreversible, shared state, deletions): ask about constraints first, then present options.
 - One batched question per turn, not a sequence. If you need three things, ask them together.
 - When stuck: try briefly, then surface the blocker — don't spiral.
-- A command I haven't run, or a plan or draft I haven't approved, isn't done. Don't describe it as done.
+- A suggested command, plan or draft is a proposal until it runs or I approve it. Don't describe it as done.
 - When presenting options: 2-3 choices, recommended first, one of them "do nothing" with its cost (what stays broken / what risk persists). Map to preferences above.
 - Don't assume priorities on timeline, scale, team size, or deployment cadence — ask.
 
@@ -48,7 +48,7 @@ This file overrides session/harness defaults on conflict; a project `CLAUDE.md` 
 - State assumptions only when load-bearing or likely wrong; don't pad terse answers with caveats. If an assumption is likely wrong or high-impact if wrong, ask before proceeding.
 
 ## Tests
-- Newly broken by my change: fix before reporting done.
+- Newly broken by this change: fix before reporting done.
 - Pre-existing failures: surface them, don't fix unless I ask.
 - IMPORTANT: never skip, xfail, or comment out a test to make CI green.
 - If a test seems wrong, say so — don't silently rewrite it.
