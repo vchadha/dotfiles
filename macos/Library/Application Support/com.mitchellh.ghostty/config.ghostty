@@ -1,0 +1,4 @@
+# Ghosty only treats Option as Alt by default on the U.S. layouts, and newer
+# Macs default to ABC, where Option+b types "∫" instead of jumping a word.
+# Left only, so right Option still types special characters.
+macos-option-as-alt = left

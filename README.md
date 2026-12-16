@@ -176,6 +176,7 @@ has the details, keybindings included.
 - **Homebrew**
 - **Toolchains**: Rust, Lean, Bun, .NET, nvm, opam, SDKMAN, VS Code CLI
 - **[Colima](https://github.com/abiosoft/colima)** as the Docker runtime
+- **[Ghostty](https://ghostty.org)**: left Option works as Alt, for word jumps
 - **Functions**: `og`
 
 ### `arch/` (every Arch machine)
