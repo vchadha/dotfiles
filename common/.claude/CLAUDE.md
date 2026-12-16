@@ -52,6 +52,7 @@ This file overrides session/harness defaults on conflict; a project `CLAUDE.md` 
 - Pre-existing failures: surface them, don't fix unless I ask.
 - IMPORTANT: never skip, xfail, or comment out a test to make CI green.
 - If a test seems wrong, say so — don't silently rewrite it.
+- Skip tests that just restate the code ("if x, call y"). A change then needs the same edit twice, and nothing is pinned.
 - Before calling a new test done, confirm it fails without the fix.
 - When you flip a silent feature to fail-loud, pair it with a test that pins the new behavior. Without that pin, a revert ships green. Name the test after the failure mode it prevents.
 
