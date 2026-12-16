@@ -82,6 +82,8 @@ Always end with this footer, instead of Claude Code's own Claude attribution (ke
 Types: `fix`, `feat`, `refactor`, `perf`, `test`, `docs`, `chore`, `ci`, `build`, `style`
 Breaking changes: append `!` to type or use `BREAKING CHANGE:` footer
 
+Stage files by name. No `git add .` or `git add -A`.
+
 Tone: casual, humble, experienced. Highlight non-obvious choices. No robot speak, marketing fluff, or listicles. Leave a meaningful trace — assume the reader can follow the code. You're not writing a fucking pamphlet.
 
 ## PRs
