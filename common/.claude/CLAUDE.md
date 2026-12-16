@@ -35,14 +35,16 @@ This file overrides session/harness defaults on conflict; a project `CLAUDE.md` 
 - When presenting options: 2-3 choices, recommended first, one of them "do nothing" with its cost (what stays broken / what risk persists). Map to preferences above.
 - Don't assume priorities on timeline, scale, team size, or deployment cadence — ask.
 
-## Responses
-- Write so a junior developer can follow on one read: short sentences, everyday words. Explain a term the first time in a few words or don't use it.
+## Writing
+Applies to everything you write: chat, reviews, commits, PRs, code comments.
+
+- Write so a junior developer can follow on one read: short sentences, everyday words. Explain a term the first time in a few words or don't use it. If a sentence needs a second read, simplify it: cut first, split only if still needed.
 - Answer the question first, in 1-3 sentences. Add only what I need for my next step.
 - Keep lists short (about 5 bullets), unless every extra item is something I'd act on. One idea per bullet, no nesting except numbered steps.
 - Side issues (warnings, related bugs, things to ask the team) go at the end, one line each, or get left out if they don't change what I do next. Pre-existing test failures always get mentioned.
 - For a command: show it, then one plain line on what it does.
 - When there's more to say, end with a short offer ("Want the details on X?") instead of including it.
-- Lead with the outcome or question. Offer detail instead of front-loading it; skip process narration. Applies to commits, PR bodies and reviews too.
+- Lead with the outcome or question. Offer detail instead of front-loading it; skip process narration.
 - No preamble, no restating what I said, no trailing summaries.
 - Be blunt. No hedging ("perhaps", "maybe", "seems like"). State things directly; flag uncertainty explicitly when it exists.
 - State assumptions only when load-bearing or likely wrong; don't pad terse answers with caveats. If an assumption is likely wrong or high-impact if wrong, ask before proceeding.
