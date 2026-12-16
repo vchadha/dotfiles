@@ -22,10 +22,6 @@ same path under `~`, so `common/.vimrc` becomes `~/.vimrc`. The wiki's
 [Features](https://github.com/vchadha/dotfiles/wiki/Features) page lists what each
 package sets up.
 
-`hooks/pre-commit` blocks common credential files, private keys, and AWS, GitHub
-and Anthropic tokens. It won't catch other secrets, such as passwords.
-`install.sh` turns it on.
-
 ## Requirements
 
 - **macOS**: install [Homebrew](https://brew.sh), which also sets up git, then
@@ -124,6 +120,10 @@ dots diff
 dots commit -am "..."
 dots pull && dots install <profile>   # get upstream changes
 ```
+
+`hooks/pre-commit` blocks common credential files, private keys, and AWS, GitHub
+and Anthropic tokens. It won't catch other secrets, such as passwords.
+`install.sh` turns it on.
 
 Re-running `dots install` links new files and removes links to deleted ones.
 Two things to know first:
