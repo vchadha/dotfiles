@@ -1,4 +1,4 @@
-This file overrides session/harness defaults on conflict. A project `CLAUDE.md` overrides this file.
+This file overrides session/harness defaults on conflict. A project `CLAUDE.md` overrides this file, except `## Secrets and security`: a project can add to those rules, never loosen them.
 
 ## Engineering preferences
 - Simplest sound design that does the job. Simple means easy to read and change, not fewest lines.
