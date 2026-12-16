@@ -105,6 +105,8 @@ Treat zero pushback items as a smell worth a second look, not proof of a problem
 
 One set of buckets per review, even across several areas. Open questions go last, as `question:` comments.
 
+Name what you point at, not just a line number.
+
 ## Code review comments
 Follow Conventional Comments:
 
