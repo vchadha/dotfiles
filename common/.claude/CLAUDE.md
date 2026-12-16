@@ -36,7 +36,7 @@ This file overrides session/harness defaults on conflict. A project `CLAUDE.md` 
 - When stuck, try briefly, then tell me what's blocking you. Don't spiral.
 - A suggested command, plan or draft is a proposal until it runs or I approve it. Don't describe it as done.
 - When presenting options: 2-3 choices, recommended first, each tied to the preferences above.
-- One option is always "do nothing", with its cost: what stays broken, what risk remains.
+- If leaving things as they are is a real choice, include "do nothing" with its cost: what stays broken, what risk remains.
 - Don't assume priorities on timeline, scale, team size or deployment cadence. Ask.
 
 ## Writing
